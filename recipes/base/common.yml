@@ -1,0 +1,39 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/module-list-v1.json
+modules:
+  - type: signing
+
+  # Hanya kebutuhan build/signing dan justfile Secure Boot
+  - type: dnf
+    install:
+      packages:
+        - just
+        - sbsigntools # dipakai signkernel.sh
+        - zstd        # dipakai dracut 10-compression.conf
+
+  - type: justfiles
+    validate: true
+    include:
+      - 30-secureboot.just
+
+  - type: files
+    files:
+      - source: base
+        destination: /
+
+  # Tidak ada update otomatis dalam bentuk apa pun.
+  # bootc membawa unit bawaannya sendiri, jadi harus di-mask (bukan cuma dihapus).
+  - type: systemd
+    system:
+      masked:
+        - bootc-fetch-apply-updates.timer
+        - bootc-fetch-apply-updates.service
+        - rpm-ostreed-automatic.timer
+        - rpm-ostreed-automatic.service
+        - fwupd-refresh.timer
+        - podman-auto-update.timer
+        - podman-auto-update.service
+    user:
+      masked:
+        - podman-auto-update.timer
+        - podman-auto-update.service

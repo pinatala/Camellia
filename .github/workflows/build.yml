@@ -18,6 +18,11 @@ jobs:
   bluebuild:
     name: Build Custom Image
     runs-on: ubuntu-latest
+    # PR dari fork dan Dependabot tidak mendapat secrets, jadi dilewati
+    if: >-
+      github.event_name != 'pull_request' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+      github.actor != 'dependabot[bot]')
     permissions:
       contents: read
       packages: write
@@ -29,6 +34,30 @@ jobs:
           # !! Add your recipes here
           - recipe.yml
     steps:
+      # checkout manual supaya MOK.priv bisa disiapkan sebelum build
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Siapkan MOK private key
+        env:
+          MOK_PRIVATE_KEY: ${{ secrets.MOK_PRIVATE_KEY }}
+          MOK_CERT: files/base/etc/pki/akmods/certs/akmods-blue-build.der
+        run: |
+          set -euo pipefail
+          if [[ -z "$MOK_PRIVATE_KEY" ]]; then
+            echo "::error::Secret MOK_PRIVATE_KEY belum diisi"
+            exit 1
+          fi
+          (umask 077 && printf '%s\n' "$MOK_PRIVATE_KEY" > MOK.priv)
+          cert_pub="$(openssl x509 -inform der -in "$MOK_CERT" -noout -pubkey)"
+          key_pub="$(openssl pkey -in MOK.priv -passin pass: -pubout)"
+          if [[ "$cert_pub" != "$key_pub" ]]; then
+            echo "::error::MOK_PRIVATE_KEY tidak cocok dengan $MOK_CERT"
+            exit 1
+          fi
+
       # the build is fully handled by the reusable github action
       - name: Build Custom Image
         uses: blue-build/github-action@v1.13
@@ -37,6 +66,7 @@ jobs:
           cosign_private_key: ${{ secrets.SIGNING_SECRET }}
           registry_token: ${{ github.token }}
           pr_event_number: ${{ github.event.number }}
+          skip_checkout: true
 
           # enabled by default, disable if your image is small and you want faster builds
           maximize_build_space: true

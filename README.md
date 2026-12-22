@@ -1,8 +1,6 @@
 # Camellia &nbsp; [![bluebuild build badge](https://github.com/pinatala/camellia/actions/workflows/build.yml/badge.svg)](https://github.com/pinatala/camellia/actions/workflows/build.yml)
 
-See the [BlueBuild docs](https://blue-build.org/how-to/setup/) for quick setup instructions for setting up your own repository based on this template.
-
-After setup, it is recommended you update this README to describe your custom image.
+Image Fedora Kinoite 45 (BlueBuild) dengan driver NVIDIA 580, codec lengkap, Steam, Faugus Launcher, GameMode, MangoHud, dan GOverlay. Update otomatis dimatikan.
 
 ## Installation
 
@@ -13,7 +11,7 @@ To rebase an existing atomic Fedora installation to the latest build:
 
 - First rebase to the unsigned image, to get the proper signing keys and policies installed:
   ```
-  bootc switch ghcr.io/pinatala/camellia:latest
+  sudo bootc switch ghcr.io/pinatala/camellia:latest
   ```
 - Reboot to complete the rebase:
   ```
@@ -21,7 +19,7 @@ To rebase an existing atomic Fedora installation to the latest build:
   ```
 - Then rebase to the signed image, like so:
   ```
-  bootc switch --enforce-container-sigpolicy ghcr.io/pinatala/camellia:latest
+  sudo bootc switch --enforce-container-sigpolicy ghcr.io/pinatala/camellia:latest
   ```
 - Reboot again to complete the installation
   ```
@@ -29,6 +27,14 @@ To rebase an existing atomic Fedora installation to the latest build:
   ```
 
 The `latest` tag will automatically point to the latest build. That build will still always use the Fedora version specified in `recipe.yml`, so you won't get accidentally updated to the next major version.
+
+## Secure Boot
+
+Daftarkan kunci MOK sekali, lalu reboot dan pilih "Enroll MOK" (password: `bluebuild`):
+
+```bash
+blujust enroll-secure-boot-key
+```
 
 ## ISO
 

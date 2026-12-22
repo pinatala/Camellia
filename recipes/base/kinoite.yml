@@ -1,0 +1,13 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/module-list-v1.json
+modules:
+  - type: dnf
+    remove:
+      auto-remove: false
+      packages:
+        - plasma-discover-rpm-ostree # Discover tidak mengelola update OS
+        - plasma-discover-notifier   # tanpa cek/notifikasi/update latar belakang
+    install:
+      packages:
+        - kf6-kimageformats   # format gambar modern (AVIF, HEIF, JXL, dll.)
+        - qt6-qtimageformats

@@ -1,0 +1,54 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/module-list-v1.json
+modules:
+  # Library NVIDIA 32-bit untuk Steam/game 32-bit (tidak mengubah installnvidia.sh)
+  - type: script
+    scripts:
+      - nvidia-lib32.sh
+
+  # RPM Fusion + COPR hanya aktif selama modul ini (cleanup: true)
+  - type: dnf
+    repos:
+      cleanup: true
+      nonfree: rpmfusion
+      copr:
+        - faugus/faugus-launcher
+    install:
+      allow-erasing: true # ffmpeg-free -> ffmpeg
+      exclude:
+        # Cegah driver NVIDIA versi RPM Fusion bentrok dengan negativo17
+        - xorg-x11-drv-nvidia*
+        - akmod-nvidia*
+        - kmod-nvidia*
+        - PackageKit-gstreamer-plugin
+      packages:
+        # FFmpeg penuh (termasuk libavcodec)
+        - ffmpeg
+        - ffmpeg-libs
+        # GStreamer
+        - gstreamer1-plugins-good
+        - gstreamer1-plugins-bad-free
+        - gstreamer1-plugins-bad-freeworld
+        - gstreamer1-plugins-ugly-free
+        - gstreamer1-plugins-ugly
+        - gstreamer1-plugin-libav
+        - gstreamer1-plugin-openh264
+        - mozilla-openh264
+        - lame
+        - libheif-freeworld
+        - ffmpegthumbs
+        # VA-API (NVIDIA: libva-nvidia-driver sudah dipasang installnvidia.sh)
+        - libva-utils
+        - intel-media-driver
+        - libva-intel-driver
+        - mesa-va-drivers-freeworld
+        - mesa-va-drivers-freeworld.i686
+        # Gaming
+        - steam
+        - steam-devices
+        - gamemode
+        - gamemode.i686
+        - mangohud
+        - mangohud.i686
+        - goverlay
+        - faugus-launcher
