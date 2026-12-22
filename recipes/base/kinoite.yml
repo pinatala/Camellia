@@ -17,3 +17,4 @@ modules:
         - vlc
         - okular
         - gwenview
+        - fastfetch
