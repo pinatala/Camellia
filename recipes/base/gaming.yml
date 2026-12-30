@@ -12,8 +12,6 @@ modules:
     repos:
       cleanup: true
       nonfree: rpmfusion
-      copr:
-        - faugus/faugus-launcher
     install:
       allow-erasing: true # ffmpeg-free -> ffmpeg
       exclude:
@@ -52,4 +50,4 @@ modules:
         - mangohud
         - mangohud.i686
         - goverlay
-        - faugus-launcher
+        - mpv
