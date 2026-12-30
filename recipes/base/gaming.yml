@@ -5,6 +5,7 @@ modules:
   - type: script
     scripts:
       - nvidia-lib32.sh
+      - lsfg-vk.sh
 
   # RPM Fusion + COPR hanya aktif selama modul ini (cleanup: true)
   - type: dnf
