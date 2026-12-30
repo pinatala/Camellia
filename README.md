@@ -1,6 +1,6 @@
 # Camellia &nbsp; [![bluebuild build badge](https://github.com/pinatala/camellia/actions/workflows/build.yml/badge.svg)](https://github.com/pinatala/camellia/actions/workflows/build.yml)
 
-Image Fedora Kinoite 45 (BlueBuild) dengan driver NVIDIA 580, codec lengkap, Steam, Faugus Launcher, GameMode, MangoHud, dan GOverlay. Update otomatis dimatikan.
+Image Fedora Kinoite 45 (BlueBuild) dengan driver NVIDIA 580, codec lengkap, Steam, GameMode, MangoHud, GOverlay, mpv, Distrobox, dan lm_sensors. Update otomatis dimatikan.
 
 ## Installation
 
