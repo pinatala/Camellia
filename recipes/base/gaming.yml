@@ -7,41 +7,34 @@ modules:
       - nvidia-lib32.sh
       - lsfg-vk.sh
 
-  # RPM Fusion + COPR hanya aktif selama modul ini (cleanup: true)
+  # Codec memakai negativo17 fedora-multimedia yang sudah aktif di base image.
+  # Jangan pakai RPM Fusion: tidak kompatibel dengan negativo17.
+  # Repo Steam hanya aktif selama modul ini (cleanup: true)
   - type: dnf
     repos:
       cleanup: true
-      nonfree: rpmfusion
+      files:
+        - https://negativo17.org/repos/fedora-steam.repo
     install:
-      allow-erasing: true # ffmpeg-free -> ffmpeg
-      exclude:
-        # Cegah driver NVIDIA versi RPM Fusion bentrok dengan negativo17
-        - xorg-x11-drv-nvidia*
-        - akmod-nvidia*
-        - kmod-nvidia*
-        - PackageKit-gstreamer-plugin
+      allow-erasing: true # *-free -> versi lengkap
       packages:
         # FFmpeg penuh (termasuk libavcodec)
         - ffmpeg
         - ffmpeg-libs
-        # GStreamer
+        # GStreamer (plugins-bad versi negativo17 sudah mencakup OpenH264)
         - gstreamer1-plugins-good
-        - gstreamer1-plugins-bad-free
-        - gstreamer1-plugins-bad-freeworld
-        - gstreamer1-plugins-ugly-free
+        - gstreamer1-plugins-bad
         - gstreamer1-plugins-ugly
         - gstreamer1-plugin-libav
-        - gstreamer1-plugin-openh264
         - mozilla-openh264
         - lame
-        - libheif-freeworld
         - ffmpegthumbs
         # VA-API (NVIDIA: libva-nvidia-driver sudah dipasang installnvidia.sh)
         - libva-utils
-        - intel-media-driver
-        - libva-intel-driver
-        - mesa-va-drivers-freeworld
-        - mesa-va-drivers-freeworld.i686
+        - libva-intel-media-driver
+        - intel-vaapi-driver
+        - mesa-va-drivers
+        - mesa-va-drivers.i686
         # Gaming
         - steam
         - steam-devices
