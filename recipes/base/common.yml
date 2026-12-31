@@ -33,7 +33,12 @@ modules:
         - fwupd-refresh.timer
         - podman-auto-update.timer
         - podman-auto-update.service
+        # bawaan ublue-os-update-services
+        - flatpak-system-update.timer
+        - flatpak-system-update.service
     user:
       masked:
+        - flatpak-user-update.timer
+        - flatpak-user-update.service
         - podman-auto-update.timer
         - podman-auto-update.service
