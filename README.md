@@ -1,6 +1,6 @@
 # Camellia &nbsp; [![bluebuild build badge](https://github.com/pinatala/camellia/actions/workflows/build.yml/badge.svg)](https://github.com/pinatala/camellia/actions/workflows/build.yml)
 
-Image Fedora Kinoite 45 (BlueBuild) dengan driver NVIDIA 580, codec lengkap, Steam, GameMode, MangoHud, GOverlay, mpv, Distrobox, dan lm_sensors. Update otomatis dimatikan.
+Image Universal Blue Kinoite 45 (`ghcr.io/ublue-os/kinoite-main`, BlueBuild) dengan driver NVIDIA 580, codec lengkap, Steam, GameMode, MangoHud, GOverlay, mpv, Distrobox, dan lm_sensors. Update otomatis dimatikan.
 
 ## Installation
 
@@ -30,10 +30,10 @@ The `latest` tag will automatically point to the latest build. That build will s
 
 ## Secure Boot
 
-Daftarkan kunci MOK sekali, lalu reboot dan pilih "Enroll MOK" (password: `bluebuild`):
+Daftarkan kunci MOK sekali, lalu reboot dan pilih "Enroll MOK" (password: `bluebuild`). Jangan pakai `ujust enroll-secure-boot-key`, itu mendaftarkan kunci milik Universal Blue, bukan kunci Camellia:
 
 ```bash
-blujust enroll-secure-boot-key
+ujust enroll-camellia-secure-boot-key
 ```
 
 ## ISO
