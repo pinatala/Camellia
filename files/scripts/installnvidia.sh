@@ -33,10 +33,14 @@ RELEASE="$(rpm -E '%fedora.%_arch')"
 
 curl -fLsS --retry 5 -o "/etc/yum.repos.d/${nvidia_repo}.repo" "https://negativo17.org/repos/${nvidia_repo}.repo"
 
+# ublue-os/kinoite-main mengaktifkan fedora-multimedia (priority 90), yang juga
+# berisi paket NVIDIA cabang terbaru. Matikan selama driver dipasang.
+dnf5 config-manager setopt fedora-multimedia.enabled=0
+
 #################################
 # Kernel module
 #################################
-dnf install -y --setopt=install_weak_deps=False "kernel-devel-matched-$(rpm -q 'kernel' --queryformat '%{VERSION}')"
+dnf install -y --setopt=install_weak_deps=False "kernel-devel-matched-${KERNEL_VERSION}"
 
 dnf install -y --setopt=install_weak_deps=False akmods gcc-c++
 
@@ -115,3 +119,6 @@ dnf -y remove akmod-nvidia akmods kernel-devel kernel-headers
 rm -f nvidia-container.pp
 rm -f /etc/yum.repos.d/nvidia-container-toolkit.repo
 rm -f "/etc/yum.repos.d/${nvidia_repo}.repo"
+
+# Kembalikan seperti bawaan base image
+dnf5 config-manager setopt fedora-multimedia.enabled=1
