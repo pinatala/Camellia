@@ -11,6 +11,12 @@ modules:
         - sbsigntools # dipakai signkernel.sh
         - zstd        # dipakai dracut 10-compression.conf
 
+  - type: rpm-ostree
+    repos:
+      - https://pkg.cloudflareclient.com/cloudflare-warp-ascii.repo
+    install:
+      - cloudflare-warp
+
   - type: justfiles
     validate: true
     include:
