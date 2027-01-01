@@ -1,0 +1,8 @@
+[cloudflare-warp-stable]
+name=cloudflare-warp-stable
+# Dipatok ke 44 karena Cloudflare belum punya repo Fedora 45.
+# Kalau rpm/45 sudah ada, hapus file ini dan pakai lagi URL resmi di common.yml.
+baseurl=https://pkg.cloudflareclient.com/rpm/44
+enabled=1
+gpgcheck=1
+gpgkey=https://pkg.cloudflareclient.com/pubkey.gpg
