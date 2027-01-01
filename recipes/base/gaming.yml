@@ -33,8 +33,6 @@ modules:
         - libva-utils
         - libva-intel-media-driver
         - intel-vaapi-driver
-        - mesa-va-drivers
-        - mesa-va-drivers.i686
         # Gaming
         - steam
         - steam-devices
