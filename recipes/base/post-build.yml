@@ -1,6 +1,12 @@
 ---
 # yaml-language-server: $schema=https://schema.blue-build.org/module-list-v1.json
 modules:
+  # Driver Vulkan panfrost (GPU ARM Mali) ikut terpasang di Mesa x86_64 dan
+  # memunculkan "failed to connect to vdrm backend" di setiap aplikasi Vulkan.
+  # PC x86 tidak punya GPU ini, jadi ICD-nya (64-bit dan 32-bit) dibuang.
+  - type: script
+    snippets:
+      - rm -f /usr/share/vulkan/icd.d/panfrost_icd.*.json
   - type: script
     scripts:
       - verify-image.sh
