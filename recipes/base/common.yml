@@ -13,7 +13,7 @@ modules:
 
   - type: rpm-ostree
     repos:
-      - https://pkg.cloudflareclient.com/cloudflare-warp-ascii.repo
+      - cloudflare-warp.repo
     install:
       - cloudflare-warp
 
