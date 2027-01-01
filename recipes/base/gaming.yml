@@ -18,25 +18,15 @@ modules:
     install:
       allow-erasing: true # *-free -> versi lengkap
       packages:
-        # FFmpeg penuh (termasuk libavcodec)
-        - ffmpeg
-        - ffmpeg-libs
+        # FFmpeg, gstreamer good/libav, lame, ffmpegthumbs, VA-API, dan
+        # gamemode 64-bit sudah ada di base image (dicek di verify-image.sh)
         # GStreamer (plugins-bad versi negativo17 sudah mencakup OpenH264)
-        - gstreamer1-plugins-good
         - gstreamer1-plugins-bad
         - gstreamer1-plugins-ugly
-        - gstreamer1-plugin-libav
         - mozilla-openh264
-        - lame
-        - ffmpegthumbs
-        # VA-API (NVIDIA: libva-nvidia-driver sudah dipasang installnvidia.sh)
-        - libva-utils
-        - libva-intel-media-driver
-        - intel-vaapi-driver
         # Gaming
         - steam
         - steam-devices
-        - gamemode
         - gamemode.i686
         - mangohud
         - mangohud.i686

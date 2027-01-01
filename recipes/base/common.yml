@@ -3,13 +3,11 @@
 modules:
   - type: signing
 
-  # Hanya kebutuhan build/signing dan justfile Secure Boot
+  # just dan zstd sudah bawaan kinoite-main
   - type: dnf
     install:
       packages:
-        - just
         - sbsigntools # dipakai signkernel.sh
-        - zstd        # dipakai dracut 10-compression.conf
 
   - type: rpm-ostree
     repos:
